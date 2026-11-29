@@ -31,6 +31,20 @@
   justify-content: center;
 }
 
+#see-all {
+  padding: 5px;
+  width: 100px;
+  color: white;
+  background-color: var(--blue);
+  border-radius: 9999px;
+
+  transition: all 0.3s ease;
+}
+
+#see-all:hover {
+  transform: scale(1.05);
+}
+
 @media (max-width: 420px) {
   #community #community-card-holder {
     grid-template-columns: repeat(1, 1fr);

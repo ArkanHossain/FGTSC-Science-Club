@@ -160,27 +160,9 @@
   border-radius: 9999px;
 }
 
-#community .card .see-profile:hover {
-  transform: scale(1.05);
-}
-
 #community > #text {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-}
-
-#see-all {
-  padding: 5px;
-  width: 100px;
-  color: white;
-  background-color: var(--blue);
-  border-radius: 9999px;
-
-  transition: all 0.3s ease;
-}
-
-#see-all:hover {
-  transform: scale(1.05);
 }
