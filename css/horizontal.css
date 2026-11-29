@@ -120,7 +120,7 @@ main {
 #col-2 {
   padding: 30px 40px 30px 40px;
   box-sizing: border-box;
-  width: 860px;
+  width: 820px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -147,6 +147,7 @@ main {
 }
 
 #col-2 #sect-1 .sect-item {
+  box-sizing: border-box;
   padding: 7px 0 7px 0;
   width: 220px;
   background-color: var(--light-bg);
