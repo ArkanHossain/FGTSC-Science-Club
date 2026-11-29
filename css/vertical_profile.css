@@ -1,0 +1,108 @@
+/* ================ vertical.css — vertical layout only ================ */
+/* Load after profile.css */
+
+#card {
+  width: 360px;
+  flex-direction: column;
+}
+
+/* ================ header (col-1) ================ */
+
+#card #col-1 {
+  position: relative;
+  width: 100%;
+  padding: 45px 20px 0 20px; /* banner is 105px; avatar (120px) straddles it */
+}
+
+/* blue banner behind the avatar */
+#card #col-1::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 105px;
+  background-color: var(--blue);
+  background-image: url(../assets/images/profile\ bg.svg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+#card #col-1 #img {
+  position: relative; /* sits above the banner */
+  z-index: 1;
+  background-color: var(--light-bg);
+}
+
+#card #col-1 #text {
+  gap: 6px;
+  margin-top: 12px;
+}
+
+#card #col-1 h4 {
+  font-size: 14px;
+  color: var(--blue);
+  background-color: var(--light-bg);
+}
+
+/* ================ body (col-2) ================ */
+
+#col-2 {
+  padding: 20px;
+  width: 100%;
+  gap: 22px;
+}
+
+#col-2 p {
+  font-size: 12px;
+}
+
+/* sect-1 */
+#col-2 #sect-1 {
+  gap: 10px;
+}
+
+#col-2 #sect-1 .sect-item {
+  flex: 1;
+  padding: 10px 0;
+}
+
+/* sect-2 */
+#col-2 #sect-2 .sect-item {
+  padding: 14px 16px;
+  gap: 10px;
+}
+
+#col-2 #sect-2 div {
+  width: 100%;
+}
+
+#col-2 #sect-2 h4 {
+  margin: 4px 0 0 0;
+}
+
+#col-2 #sect-2 #bar,
+#col-2 #sect-2 #bar-bg,
+#col-2 #sect-2 #bar-fg {
+  height: 12px;
+}
+
+#col-2 #sect-2 #bar-fg {
+  width: 78%;
+}
+
+/* sect-3 */
+#col-2 #sect-3 #interest-holder {
+  gap: 10px;
+}
+
+#col-2 #sect-3 p {
+  padding: 4px 14px;
+}
+
+/* timeline */
+.timeline {
+  gap: 18px;
+  left: 4px;
+}

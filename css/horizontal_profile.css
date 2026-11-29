@@ -1,0 +1,90 @@
+/* ================ horizontal.css — horizontal layout only ================ */
+/* Load after profile.css */
+
+#card {
+  width: fit-content;
+  flex-direction: row;
+}
+
+/* ================ col-1 ================ */
+
+#card #col-1 {
+  width: 310px;
+  padding: 40px;
+  justify-content: center;
+
+  background-image: url(../assets/images/profile\ bg.svg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+#card #col-1 #text {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  color: white;
+}
+
+#card #col-1 h4 {
+  color: var(--blue);
+  background-color: white;
+}
+
+/* ================ col-2 ================ */
+
+#col-2 {
+  padding: 30px 40px 30px 40px;
+  width: 820px;
+  justify-content: flex-start;
+
+  gap: 30px;
+}
+
+/* sect-1 */
+#col-2 #sect-1 {
+  align-items: center;
+}
+
+#col-2 #sect-1 .sect-item {
+  box-sizing: border-box;
+  padding: 7px 0 7px 0;
+  width: 220px;
+}
+
+/* sect-2 */
+#col-2 #sect-2 {
+  align-items: flex-start;
+}
+
+#col-2 #sect-2 .sect-item {
+  padding: 20px;
+  text-align: center;
+  gap: 7px;
+}
+
+#col-2 #sect-2 #bar,
+#col-2 #sect-2 #bar-bg,
+#col-2 #sect-2 #bar-fg {
+  height: 15px;
+}
+
+#col-2 #sect-2 #bar-fg {
+  width: 70%;
+}
+
+/* sect-3 */
+#col-2 #sect-3 #interest-holder {
+  gap: 20px;
+}
+
+#col-2 #sect-3 p {
+  padding: 2px 30px 2px 30px;
+}
+
+/* timeline */
+.timeline {
+  gap: 20px;
+  left: 25px;
+}
