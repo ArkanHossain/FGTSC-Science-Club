@@ -170,7 +170,7 @@
 
 .one-card {
   width: min(90vw, 530px);
-  background-color: var(--light-bg);
+  background-color: white;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -217,6 +217,7 @@
   justify-content: center;
   transition: all 0.3s ease;
   gap: 10px;
+
 }
 
 .two-card .emoji-art {

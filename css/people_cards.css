@@ -35,7 +35,7 @@
   padding-left: 24px;
   border: solid #bbbbbb 1px;
   border-radius: 12px;
-  background-color: var(--light-bg);
+  background-color: white;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -113,6 +113,7 @@
 }
 
 #community .card {
+  background-color: white;
   border: solid #bbbbbb 1px;
   width: 260px;
   height: 280px;
