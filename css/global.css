@@ -5,10 +5,10 @@
 }
 
 :root {
-  --blue: #0055f1;
-  --blue-dark: #0874c9;
+  --blue: #0891b2;
+  --blue-dark: #0e7490;
   --green: #167b45;
-  --light-bg: #f1f5f8;
+  --light-bg: #ecfeff;
 }
 
 * {

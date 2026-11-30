@@ -5,13 +5,32 @@
   max-height: 340px;
   aspect-ratio: 16/10;
   position: relative;
-  background: linear-gradient(0deg, var(--blue), #075acb, var(--blue));
   color: white;
   display: flex;
   flex-direction: column;
   gap: 10px;
   align-items: center;
   justify-content: start;
+
+  isolation: isolate;
+  background-image: url("../assets/images/hero_bg.svg");
+  background-size: cover;
+  background-position: center 65%;
+  background-repeat: no-repeat;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image: url("../assets/images/solar-system.svg");
+  background-repeat: no-repeat;
+
+  background-size: clamp(cover, 15vw, cover);
+  background-position: 0vw center;
+
+  z-index: -1;
 }
 
 .hero h1 {
@@ -32,7 +51,7 @@
 
 #hero-button {
   padding: 4px 20px;
-  background-color: transparent;
+  background-color: var(--blue);
   border: solid white 3px;
 }
 
@@ -217,7 +236,6 @@
   justify-content: center;
   transition: all 0.3s ease;
   gap: 10px;
-
 }
 
 .two-card .emoji-art {
