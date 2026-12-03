@@ -50,6 +50,7 @@
 
 /* ==================== About The Club ==================== */
 #about-the-club {
+  padding: 40px 0 40px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -214,5 +215,9 @@
 @media (max-width: 420px) {
   #about-the-club .card {
     width: 90vw;
+  }
+
+  #our-story #content {
+    gap: 20px;
   }
 }
