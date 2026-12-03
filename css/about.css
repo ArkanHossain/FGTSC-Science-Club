@@ -1,3 +1,17 @@
+.card .emoji-art {
+  background-color: var(--light-bg);
+  width: 60px;
+  height: 60px;
+
+  border: solid var(--blue) 1px;
+  border-radius: 18px;
+  font-size: 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* ==================== Hero ==================== */
 
 .hero {
@@ -105,20 +119,6 @@
   text-align: start;
 }
 
-#about-the-club .card .emoji-art {
-  background-color: var(--light-bg);
-  width: 60px;
-  height: 60px;
-
-  border: solid var(--blue) 1px;
-  border-radius: 18px;
-  font-size: 25px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 /* ==================== OUR STORY ==================== */
 
 #our-story {
@@ -172,6 +172,8 @@
   width: 90vw;
   max-width: 380px;
 
+  height: 85px;
+
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -210,6 +212,143 @@
   object-fit: cover;
 }
 
+/* ==================== MISSION & VISION ==================== */
+
+#mission {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 40px;
+}
+
+#mission #card-holder {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+#mission .card {
+  box-sizing: border-box;
+  padding: 20px 15px 20px 15px;
+  background-color: white;
+  width: 90vw;
+  max-width: 480px;
+  height: 230px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+
+  border: solid var(--blue) 1px;
+  border-radius: 18px;
+
+  transition: all 0.3s ease;
+}
+
+#mission .card:hover {
+  transform: scale(1.03);
+}
+
+/* ==================== Our Objectives ==================== */
+
+#objectives {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+#objectives #card-holder {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+#objectives .card {
+  box-sizing: border-box;
+  width: 90vw;
+  max-width: 360px;
+  height: 100px;
+  padding: 20px;
+  color: black;
+  background-color: white;
+
+  border-radius: 15px;
+
+  text-align: start;
+
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 20px;
+
+  transition: all 0.3s ease;
+}
+
+#objectives .card:hover {
+  transform: scale(1.02);
+}
+
+#objectives .card .num {
+  flex-shrink: 0;
+  color: white;
+
+  width: 40px;
+  height: 40px;
+  background-color: var(--blue);
+  border-radius: 9999px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==================== OUR CORE VALUES ==================== */
+
+#values {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+#values #card-holder {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+#values .card {
+  box-sizing: border-box;
+  padding: 20px 15px 20px 15px;
+  background-color: white;
+  width: 90vw;
+  max-width: 350px;
+  height: 160px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border: solid var(--blue) 1px;
+  border-radius: 18px;
+
+  transition: all 0.3s ease;
+}
+
+#values .card:hover {
+  transform: scale(1.03);
+}
+
 /* ==================== RESPONSIVE ==================== */
 
 @media (max-width: 420px) {
@@ -219,5 +358,13 @@
 
   #our-story #content {
     gap: 20px;
+  }
+
+  #objectives #card-holder {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  #values #card-holder {
+    grid-template-columns: repeat(1, 1fr);
   }
 }
