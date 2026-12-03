@@ -44,59 +44,43 @@ document.getElementById("layout").addEventListener("click", () => {
 });
 
 // Download PNG
-document.getElementById("print").addEventListener("click", async function () {
-
+document.getElementById("print").addEventListener("click", async () => {
     const card = document.getElementById("card");
 
-    const originalZoom = card.style.zoom;
-
     try {
-        // Wait for fonts to load
         await document.fonts.ready;
 
-        // Wait for images to load
-        const images = Array.from(card.querySelectorAll("img"));
+        // Copy the card to the top-left of <body>, outside <main>
+        const clone = card.cloneNode(true);
+        clone.style.cssText += "; zoom: 1; position: absolute; top: 0; left: 0;";
+        document.body.appendChild(clone);
 
+        // Make sure the copy's images are ready
         await Promise.all(
-            images.map(img => {
-                if (img.complete) {
-                    return img.decode?.().catch(() => {});
-                }
-
-                return new Promise(resolve => {
-                    img.onload = resolve;
-                    img.onerror = resolve;
-                });
-            })
+            [...clone.querySelectorAll("img")].map(img =>
+                img.complete ? img.decode?.().catch(() => {}) : new Promise(r => {
+                    img.onload = img.onerror = r;
+                })
+            )
         );
 
-        // Temporarily remove zoom before capturing
-        card.style.zoom = "1";
+        const { width, height } = clone.getBoundingClientRect();
 
-        // Allow browser to recalculate layout
-        await new Promise(resolve => requestAnimationFrame(resolve));
-
-        const canvas = await html2canvas(card, {
+        const canvas = await html2canvas(clone, {
             scale: 2,
             backgroundColor: null,
             useCORS: true,
-            width: card.scrollWidth,
-            height: card.scrollHeight
+            windowWidth: Math.ceil(width),
+            windowHeight: Math.ceil(height)
         });
 
-        // Download PNG
-        const link = document.createElement("a");
+        clone.remove();
 
+        const link = document.createElement("a");
         link.download = "card.png";
         link.href = canvas.toDataURL("image/png");
-
         link.click();
-
     } catch (error) {
         console.error("PNG generation failed:", error);
-
-    } finally {
-        // Restore original zoom
-        card.style.zoom = originalZoom;
     }
 });
