@@ -30,16 +30,16 @@
 }
 
 #advisers .card {
-  width: 350px;
+  width: 90vw;
+  max-width: 350px;
   height: 120px;
-  padding-left: 24px;
-  border: solid #bbbbbb 1px;
+  padding-left: 16px;
+  border: solid var(--blue-dark) 1px;
   border-radius: 12px;
   background-color: white;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
 }
 
 #advisers .card .text {
@@ -47,14 +47,15 @@
 }
 
 #advisers .card .img {
+  flex-shrink: 0;
   box-sizing: border-box;
   padding: 10px;
-  width: 120px;
-  height: 120px;
+  width: 110px;
+  height: 110px;
 }
 
 #advisers .card .img img {
-  border: solid #bbbbbb 1px;
+  border: solid var(--blue-dark) 1px;
   border-radius: 12px;
   width: 100%;
   height: 100%;
@@ -74,7 +75,7 @@
 }
 
 #community {
-  width: 80vw;
+  width: 90vw;
   max-width: 900px;
   display: flex;
   flex-direction: column;
@@ -104,9 +105,9 @@
 }
 
 #community #community-card-holder {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   width: 100%;
-  grid-template-columns: repeat(auto-fit, 260px);
   justify-content: center;
   gap: 10px;
   margin-inline: auto;
@@ -114,8 +115,9 @@
 
 #community .card {
   background-color: white;
-  border: solid #bbbbbb 1px;
-  width: 260px;
+  border: solid var(--blue-dark) 1px;
+  box-sizing: border-box;
+  width: 240px;
   height: 280px;
   display: flex;
   flex-direction: column;
@@ -125,6 +127,12 @@
   border-radius: 12px;
 
   transition: all 0.3s ease;
+}
+
+#community .card .content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 #community .card .text {
@@ -140,12 +148,13 @@
 }
 
 #community .card .img {
+  flex-shrink: 0;
   width: 100px;
   height: 100px;
 }
 
 #community .card .img img {
-  border: solid #bbbbbb 1px;
+  border: solid var(--blue-dark) 1px;
   border-radius: 9999px;
   width: 100%;
   height: 100%;
@@ -153,6 +162,7 @@
 }
 
 #community .card .see-profile {
+  cursor: pointer;
   text-align: center;
   padding: 2px;
   width: 120px;
@@ -166,4 +176,56 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+@media (max-width: 420px) {
+  #community .card {
+    padding: 10px 10px 10px 10px;
+    width: 90vw;
+    height: 120px;
+
+    justify-content: space-between;
+
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  #community .card br {
+    display: none;
+  }
+
+  #community .card .text {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    text-align: start;
+  }
+
+  #community .card .name {
+    text-align: start;
+  }
+
+  #community .card .img {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+  }
+
+
+  #community .card .see-profile {
+    width: fit-content;
+    padding: 0 12px 0 12px;
+    border: solid var(--blue) 1px;
+
+    font-size: 12px;
+  }
+
+  #advisers .card {
+    width: 90vw;
+  }
 }

@@ -86,13 +86,22 @@ function createMemberCard(member) {
       <img src="${avatarUrl}" />
     </div>
 
-    <div class="text">
-      <h3>${member.Name}</h3>
-      <h5>${member.Rank}</h5>
-      <p>${member.Class} - ${member.Department}</p>
-      <p>${member.Star}</p>
-      <br>
-      <h5 class="see-profile">See Profile</h5>
+    <div class="content">
+      <div class="name">
+        <h3>${member.Name}</h3>
+      </div>
+
+      <div class="text">
+        <div>
+          <h5>${member.Rank}</h5>
+          <p>${member.Class} - ${member.Department}</p>
+          <p>${member.Star}</p>
+        </div>
+        <br>
+        <div>
+          <h5 class="see-profile">See Profile</h5>
+        </div>
+      </div>
     </div>
   `;
 

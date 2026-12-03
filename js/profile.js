@@ -21,6 +21,8 @@ const assignedHomework = document.getElementById("assigned-homework");
 const percentage = document.getElementById("percentage");
 const finishedHomework = document.getElementById("finished-homework");
 
+const barFg = document.getElementById("bar-fg");
+
 function showProfile(memberData) {
   name.textContent = memberData.Name;
   username.textContent = `@${memberData.User_Name}`;
@@ -31,7 +33,12 @@ function showProfile(memberData) {
   roll.textContent = memberData.Roll;
   assignedHomework.textContent = memberData.Assigned_Homework;
   finishedHomework.textContent = memberData.Finished_Homework;
-  percentage.textContent = `${(memberData.Finished_Homework / memberData.Assigned_Homework) * 100}%`;
+  percentage.textContent = memberData.Assigned_Homework
+    ? `${(memberData.Finished_Homework / memberData.Assigned_Homework) * 100}%`
+    : "0%";
+  barFg.style.width = memberData.Assigned_Homework
+    ? `${(memberData.Finished_Homework / memberData.Assigned_Homework) * 100}%`
+    : "0%";
 
   const contributions = memberData.Contribution;
 

@@ -49,13 +49,26 @@
   justify-content: center;
 }
 
-#hero-button {
+.hero #buttons {
+  display: flex;
+  flex-direction: row;
+
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#join-today {
+  display: none;
+}
+
+.hero-button {
   padding: 4px 20px;
-  background-color: var(--blue-dark);
+  background-color: transparent;
   border: solid white 3px;
 }
 
-#hero-button:hover {
+.hero-button:hover {
   transform: scale(1.1);
 }
 
@@ -321,4 +334,10 @@
 
 .four-card:hover {
   transform: scale(1.04);
+}
+
+@media (max-width: 420px) {
+  #join-today {
+    display: block;
+  }
 }

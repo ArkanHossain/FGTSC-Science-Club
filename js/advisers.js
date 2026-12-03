@@ -73,24 +73,15 @@ function createAdviserCard(adviser) {
 
   card.innerHTML = `
     <div class="text">
-      <h3></h3>
-      <h5></h5>
-      <p></p>
+      <h3>${adviser.Name}</h3>
+      <h5>${adviser.Rank}</h5>
+      <p>${adviser.Position}</p>
     </div>
 
     <div class="img">
-      <img alt="" />
+      <img src="${avatarUrl}" alt="" />
     </div>
   `;
-
-  // Insert adviser information safely
-  card.querySelector("h3").textContent = adviser.Name;
-  card.querySelector("h5").textContent = adviser.Rank;
-  card.querySelector(".text p").textContent = adviser.Position;
-
-  const image = card.querySelector("img");
-  image.src = avatarUrl;
-  image.alt = adviser.Name;
 
   return card;
 }
