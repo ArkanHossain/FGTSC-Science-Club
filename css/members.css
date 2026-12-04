@@ -7,7 +7,7 @@
   height: fit-content;
   max-height: 340px;
   aspect-ratio: 16/10;
-  color: white;
+  color: var(--white);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -51,7 +51,7 @@
 #see-all {
   padding: 5px;
   width: 100px;
-  color: white;
+  color: var(--white);
   background-color: var(--blue);
   border-radius: 9999px;
 

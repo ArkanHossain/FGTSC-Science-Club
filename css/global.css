@@ -8,6 +8,9 @@
   --blue: #10B981;
   --blue-dark: #047857;
   --light-bg: #dffaed;
+
+  --white: white;
+  --black: black;
 }
 
 * {
@@ -97,7 +100,7 @@ a {
   font-weight: 600;
   text-decoration: none;
   background-color: var(--blue);
-  color: white;
+  color: var(--white);
   border-radius: 9999px;
   transition: all 0.3s ease;
 }
@@ -110,7 +113,7 @@ a {
 
 .content-divider {
   background: linear-gradient(var(--blue-dark), var(--blue));
-  color: white;
+  color: var(--white);
   text-align: center;
 
   box-sizing: border-box;
@@ -124,7 +127,7 @@ a {
 }
 
 .content-divider .content-button {
-  border: solid white 3px;
+  border: solid var(--white) 3px;
   background-color: transparent;
 }
 
@@ -154,7 +157,7 @@ a {
 
 #header nav a {
   text-decoration: none;
-  color: white;
+  color: var(--white);
   transition: all 0.3s ease;
 }
 
@@ -169,7 +172,7 @@ a {
 
 #join {
   padding: 4px 20px;
-  background-color: white;
+  background-color: var(--white);
   color: var(--blue);
   border: none;
 }
@@ -246,7 +249,7 @@ a {
 
 #row-2 #col-2 a {
   text-decoration: none;
-  color: black;
+  color: var(--black);
 }
 
 /* COL 3 */

@@ -4,6 +4,9 @@
   --blue: #0891b2;
   --blue-dark: #0e7490;
   --light-bg: #ecfeff;
+
+  --white: white;
+  --black: black;
 }
 
 * {
@@ -47,7 +50,7 @@ main {
   box-sizing: border-box;
   height: fit-content;
 
-  background-color: white;
+  background-color: var(--white);
   box-sizing: border-box;
   overflow: hidden;
 
@@ -56,7 +59,7 @@ main {
 
   display: flex;
 
-  border: solid black 2px;
+  border: solid var(--black) 2px;
   border-radius: 25px;
 
   position: relative;
@@ -89,7 +92,7 @@ main {
 #card #col-1 #img {
   width: 120px;
   height: 120px;
-  border: solid white 5px;
+  border: solid var(--white) 5px;
   border-radius: 9999px;
   overflow: hidden;
 }
@@ -169,7 +172,7 @@ main {
 
 #col-2 #sect-2 #bar-bg {
   width: 100%;
-  background-color: white;
+  background-color: var(--white);
 }
 
 #col-2 #sect-2 #bar-fg {
@@ -226,7 +229,7 @@ main {
 
   border: 3px solid var(--blue);
   border-radius: 50%;
-  background-color: white;
+  background-color: var(--white);
 
   box-sizing: border-box;
   z-index: 1;
@@ -238,7 +241,7 @@ main {
   font-size: 12px;
   padding: 3px 25px 3px 25px;
   background-color: var(--blue);
-  color: white;
+  color: var(--white);
   border-radius: 9999px;
 
   cursor: pointer;

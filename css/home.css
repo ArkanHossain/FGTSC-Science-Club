@@ -5,7 +5,7 @@
   max-height: 340px;
   aspect-ratio: 16/10;
   position: relative;
-  color: white;
+  color: var(--white);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -65,7 +65,7 @@
 .hero-button {
   padding: 4px 20px;
   background-color: transparent;
-  border: solid white 3px;
+  border: solid var(--white) 3px;
 }
 
 .hero-button:hover {
@@ -203,7 +203,7 @@
 
 .one-card {
   width: min(90vw, 530px);
-  background-color: white;
+  background-color: var(--white);
   display: flex;
   align-items: center;
   justify-content: space-between;

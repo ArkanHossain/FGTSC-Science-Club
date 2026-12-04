@@ -24,12 +24,12 @@
   flex-wrap: wrap;
   gap: 10px;
 
-  color: white;
+  color: var(--white);
 }
 
 #card #col-1 h4 {
   color: var(--blue);
-  background-color: white;
+  background-color: var(--white);
 }
 
 /* ================ col-2 ================ */

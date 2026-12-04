@@ -21,7 +21,7 @@
   height: fit-content;
   max-height: 340px;
   aspect-ratio: 16/10;
-  color: white;
+  color: var(--white);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -100,7 +100,7 @@
   box-sizing: border-box;
   border: solid var(--blue) 1px;
   padding: 15px;
-  background-color: white;
+  background-color: var(--white);
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -145,8 +145,8 @@
   padding: 22px;
   width: 90vw;
   max-width: 520px;
-  background-color: white;
-  color: black;
+  background-color: var(--white);
+  color: var(--black);
 
   display: flex;
   align-items: center;
@@ -168,11 +168,11 @@
 }
 
 #our-story #card-holder .card {
-  padding: 10px 18px 10px 18px;
+  padding: 0px 18px 0px 18px;
   width: 90vw;
   max-width: 380px;
 
-  height: 85px;
+  height: 75px;
 
   display: flex;
   align-items: center;
@@ -180,8 +180,8 @@
   gap: 20px;
 
   border-radius: 15px;
-  background-color: white;
-  color: black;
+  background-color: var(--white);
+  color: var(--black);
 
   text-align: start;
 
@@ -236,7 +236,7 @@
 #mission .card {
   box-sizing: border-box;
   padding: 20px 15px 20px 15px;
-  background-color: white;
+  background-color: var(--white);
   width: 90vw;
   max-width: 480px;
   height: 230px;
@@ -275,10 +275,10 @@
   box-sizing: border-box;
   width: 90vw;
   max-width: 360px;
-  height: 100px;
-  padding: 20px;
-  color: black;
-  background-color: white;
+  height: 90px;
+  padding: 10px 10px 0 10px;
+  color: var(--black);
+  background-color: var(--white);
 
   border-radius: 15px;
 
@@ -299,7 +299,7 @@
 
 #objectives .card .num {
   flex-shrink: 0;
-  color: white;
+  color: var(--white);
 
   width: 40px;
   height: 40px;
@@ -328,7 +328,7 @@
 #values .card {
   box-sizing: border-box;
   padding: 20px 15px 20px 15px;
-  background-color: white;
+  background-color: var(--white);
   width: 90vw;
   max-width: 350px;
   height: 160px;
@@ -350,6 +350,53 @@
 }
 
 /* ==================== RESPONSIVE ==================== */
+
+@media (min-width: 421px) and (max-width: 768px) {
+  #our-story #content {
+    gap: 20px;
+  }
+
+  #our-story #content #our-story-text {
+    width: 40vw;
+  }
+
+  #our-story #card-holder .card {
+    width: 40vw;
+  }
+
+  #mission #card-holder .card {
+    width: 40vw;
+  }
+
+  #objectives #card-holder {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    justify-content: center;
+    align-items: stretch;
+  }
+
+  #objectives #card-holder .card {
+    flex: 1 1 40%;
+    width: 40vw;
+  }
+
+  #values #card-holder {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    align-items: center;
+    justify-content: center;
+  }
+
+  #values #card-holder .card {
+    width: 40vw;
+  }
+}
 
 @media (max-width: 420px) {
   #about-the-club .card {
