@@ -114,7 +114,7 @@
 }
 
 #community .card {
-  background-color: var(--var(--white));
+  background-color: --var(--white);
   border: solid var(--blue-dark) 1px;
   box-sizing: border-box;
   width: 240px;
