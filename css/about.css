@@ -95,11 +95,11 @@
 
 #about-the-club .card {
   width: 250px;
-  height: 170px;
+  height: 180px;
 
   box-sizing: border-box;
   border: solid var(--blue) 1px;
-  padding: 15px;
+  padding: 20px;
   background-color: var(--white);
   border-radius: 12px;
   display: flex;
