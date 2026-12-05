@@ -178,7 +178,7 @@
   justify-content: center;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 540px) {
   #community .card {
     padding: 10px 10px 10px 10px;
     width: 90vw;
@@ -215,7 +215,6 @@
     width: 80px;
     height: 80px;
   }
-
 
   #community .card .see-profile {
     width: fit-content;

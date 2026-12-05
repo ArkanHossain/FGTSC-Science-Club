@@ -33,6 +33,10 @@
   background-repeat: no-repeat;
 }
 
+.hero h1 {
+  font-size: min(7vw, 40px);
+}
+
 .hero::after {
   content: "";
   position: absolute;
@@ -46,7 +50,6 @@
 
   z-index: -1;
 }
-
 
 #hero-text {
   position: absolute;
@@ -199,7 +202,8 @@
 
 /* ==================== What We Do ==================== */
 
-#what-we-do {
+#what-we-do,
+#latest-news {
   width: 90vw;
   display: flex;
   flex-direction: column;
@@ -208,16 +212,18 @@
   gap: 20px;
 }
 
-#what-we-do #card-holder {
+#what-we-do #card-holder,
+#latest-news #card-holder {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   grid-template-areas:
-    "experiments projects contests"
-    "experiments workshops workshops";
+    "one two three"
+    "one four four";
   gap: 14px;
 }
 
-#what-we-do .card {
+#what-we-do .card,
+#latest-news .card {
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -234,7 +240,8 @@
   text-align: start;
 }
 
-.card::before {
+#what-we-do .card::before,
+#latest-news .card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -247,26 +254,98 @@
   z-index: -1;
 }
 
-.card:hover::before {
+#what-we-do .card:hover::before,
+#latest-news .card:hover::before {
   transform: scale(1.04);
 }
 
 /* Large left card */
-.experiments {
-  grid-area: experiments;
+.one {
+  grid-area: one;
   aspect-ratio: 1.5;
 }
 
-.projects {
-  grid-area: projects;
+.two {
+  grid-area: two;
 }
 
-.contests {
-  grid-area: contests;
+.three {
+  grid-area: three;
 }
 
-.workshops {
-  grid-area: workshops;
+.four {
+  grid-area: four;
+}
+
+/* ==================== EVENTS ==================== */
+
+#events {
+  width: 90vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+#events #card-holder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#events #card-holder .card {
+  padding: 15px;
+  box-sizing: border-box;
+  width: 90vw;
+  max-width: 1040px;
+  height: 100px;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+
+  background-color: var(--white);
+
+  border: solid var(--blue) 1px;
+  border-radius: 10px;
+}
+
+#events #card-holder .card .content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+#events #card-holder .card .content .date {
+  flex-shrink: 0;
+  width: 75px;
+  height: 65px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--blue);
+  color: var(--white);
+
+  border-radius: 9px;
+
+  transition: all 0.3s ease;
+}
+
+#events #card-holder .card .content .date:hover {
+  transform: scale(1.04);
+}
+
+#events #card-holder .card .content .details {
+  text-align: start;
 }
 
 /* ==================== RESPONSIVE ==================== */
@@ -282,30 +361,41 @@
 }
 
 @media (max-width: 540px) {
-  #what-we-do #card-holder {
+  #what-we-do #card-holder,
+  #latest-news #card-holder {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     grid-template-areas:
-      "experiments experiments"
-      "projects contests"
-      "workshops workshops";
+      "one one"
+      "two three"
+      "four four";
 
     grid-auto-rows: auto;
   }
 
-  .projects {
-    grid-area: projects;
+  .two {
+    grid-area: two;
     aspect-ratio: 1;
   }
 
-  .contests {
-    grid-area: contests;
+  .three {
+    grid-area: three;
     aspect-ratio: 1;
   }
 
-  .workshops {
-    grid-area: workshops;
+  .four {
+    grid-area: four;
     aspect-ratio: 2;
+  }
+
+  #events #card-holder .card {
+    height: fit-content;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  #events #card-holder .card .content-button {
+    width: 100%;
   }
 }
 
@@ -323,7 +413,7 @@
     align-items: center;
   }
 
-  .experiments {
+  .one {
     aspect-ratio: 1.2;
   }
 }

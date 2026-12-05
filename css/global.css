@@ -4,8 +4,14 @@
   font-weight: 400;
 }
 
+@font-face {
+  font-family: "Poppins";
+  src: url("../assets/fonts/Poppins/Poppins-Bold.ttf");
+  font-weight: bold;
+}
+
 :root {
-  --blue: #10B981;
+  --blue: #10b981;
   --blue-dark: #047857;
   --light-bg: #dffaed;
 
@@ -40,7 +46,8 @@ body::-webkit-scrollbar {
 h2,
 h3,
 h4,
-h5 {
+h5,
+h6 {
   font-weight: 600;
 }
 
