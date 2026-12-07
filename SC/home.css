@@ -1,0 +1,671 @@
+.card .emoji-art {
+  background-color: var(--light-bg);
+  width: 60px;
+  height: 60px;
+
+  border: solid var(--blue) 1px;
+  border-radius: 18px;
+  font-size: 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==================== Hero ==================== */
+
+.hero {
+  width: 100%;
+  max-height: 340px;
+  aspect-ratio: 16/10;
+  position: relative;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: start;
+
+  isolation: isolate;
+  background-image: url("../assets/images/hero_bg.svg");
+  background-size: cover;
+  background-position: center 65%;
+  background-repeat: no-repeat;
+}
+
+.hero h1 {
+  font-size: min(7vw, 40px);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image: url("../assets/images/solar-system.svg");
+  background-repeat: no-repeat;
+
+  background-size: clamp(cover, 15vw, cover);
+  background-position: 0vw center;
+
+  z-index: -1;
+}
+
+#hero-text {
+  position: absolute;
+  top: 15%;
+
+  text-align: center;
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero #buttons {
+  display: flex;
+  flex-direction: row;
+
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#join-today {
+  display: none;
+}
+
+.hero-button {
+  padding: 4px 20px;
+  background-color: transparent;
+  border: solid var(--white) 3px;
+}
+
+.hero-button:hover {
+  transform: scale(1.1);
+}
+
+#hero-img {
+  padding: 30px;
+  position: absolute;
+
+  top: 70%;
+
+  width: min(80vw, 650px);
+  height: 285px;
+
+  background-color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 25px;
+  overflow: hidden;
+
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.45);
+
+  transition: all 0.3s ease;
+}
+
+#hero-img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 5px 9px rgba(0, 0, 0, 0.45);
+}
+
+#hero-img img {
+  height: 100%;
+  object-fit: cover;
+}
+
+#hero-gap {
+  height: 120vw;
+  max-height: 180px;
+}
+
+/* ==================== About The Science Club ==================== */
+
+#about {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 80px;
+}
+
+#about #text {
+  width: 90vw;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  gap: 10px;
+
+  text-align: start;
+}
+
+#about #card-holder {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#about #card-holder #col-1,
+#about #card-holder #col-2 {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+}
+
+#about #card-holder #col-2 {
+  margin-top: 40px;
+}
+
+#about .card {
+  width: 250px;
+  height: 180px;
+
+  box-sizing: border-box;
+  border: solid var(--blue) 1px;
+  padding: 20px;
+  background-color: var(--white);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+
+  transition: all 0.3s ease;
+}
+
+#about .card:hover {
+  transform: scale(1.03);
+}
+
+#about .card .text {
+  text-align: start;
+}
+
+/* ==================== What We Do ==================== */
+
+#what-we-do,
+#latest-news {
+  width: 90vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+#what-we-do #card-holder,
+#latest-news #card-holder {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-areas:
+    "one two three"
+    "one four four";
+  gap: 14px;
+}
+
+#what-we-do .card,
+#latest-news .card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background-color: var(--light-bg);
+  border: solid var(--blue-dark) 3px;
+  border-radius: 18px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  color: var(--black);
+  text-align: start;
+}
+
+#what-we-do .card::before,
+#latest-news .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(to top, var(--blue), transparent 40%),
+    var(--card-bg) center / cover no-repeat;
+
+  transition: transform 0.5s ease;
+  z-index: -1;
+}
+
+#what-we-do .card:hover::before,
+#latest-news .card:hover::before {
+  transform: scale(1.04);
+}
+
+/* Large left card */
+.one {
+  grid-area: one;
+  aspect-ratio: 1.5;
+}
+
+.two {
+  grid-area: two;
+}
+
+.three {
+  grid-area: three;
+}
+
+.four {
+  grid-area: four;
+}
+
+/* ==================== EVENTS ==================== */
+
+#events {
+  width: 90vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+#events #card-holder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#events #card-holder .card {
+  padding: 15px;
+  box-sizing: border-box;
+  width: 90vw;
+  max-width: 1040px;
+  height: 100px;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+
+  background-color: var(--white);
+
+  border: solid var(--blue) 1px;
+  border-radius: 10px;
+}
+
+#events #card-holder .card .content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+#events #card-holder .card .content .date {
+  flex-shrink: 0;
+  width: 75px;
+  height: 65px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--blue);
+  color: var(--white);
+
+  border-radius: 9px;
+
+  transition: all 0.3s ease;
+}
+
+#events #card-holder .card .content .date:hover {
+  transform: scale(1.04);
+}
+
+#events #card-holder .card .content .details {
+  text-align: start;
+}
+
+/* ==================== PROJECTS ==================== */
+
+#projects {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+#projects #card-holder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+#projects .card {
+  width: 90vw;
+  max-width: 1040px;
+  height: 345px;
+
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--white);
+  border: solid var(--blue) 1px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+#projects .card .img {
+  flex-shrink: 0;
+  height: 100%;
+  width: 50%;
+  overflow: hidden;
+}
+
+#projects .card .img img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+#projects .card #content {
+  width: 50%;
+  height: 100%;
+  flex-shrink: 0;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  text-align: start;
+}
+
+#projects .card #content #tag {
+  padding: 2px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--light-bg);
+  color: var(--blue-dark);
+  border-radius: 9999px;
+}
+
+#projects .card #content h1 {
+  color: var(--blue-dark);
+}
+
+#projects .card #grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+#projects .card #grid .item {
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background-color: var(--light-bg);
+  width: 100%;
+}
+
+#projects .card #grid .item h4 {
+  color: var(--blue-dark);
+}
+
+#projects .card #grid .item,
+#projects .card #content h1 {
+  transition: all 0.3s ease;
+}
+
+#projects .card #grid .item:hover,
+#projects .card #content h1:hover {
+  transform: scale(1.03);
+}
+
+/* ==================== PROJECTS RESPONSIVE ==================== */
+
+/* ---------- 768px: side-by-side, tighter spacing ---------- */
+@media (max-width: 768px) {
+  #projects {
+    gap: 30px;
+  }
+
+  #projects .card {
+    height: auto;
+    min-height: 345px;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
+  #projects .card .img {
+    width: 40%;
+    height: auto;
+  }
+
+  #projects .card #content {
+    width: 60%;
+    height: auto;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  #projects .card #grid {
+    gap: 8px;
+  }
+
+  #projects .card #grid .item {
+    padding: 8px;
+  }
+}
+
+/* ---------- 540px: stack image on top of content ---------- */
+@media (max-width: 540px) {
+  #projects .card {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    height: auto;
+    min-height: 0;
+  }
+
+  #projects .card .img {
+    width: 100%;
+    height: 200px;
+  }
+
+  #projects .card #content {
+    width: 100%;
+    height: auto;
+    padding: 16px;
+    gap: 14px;
+  }
+
+  #projects .card #grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- 420px: compact layout ---------- */
+@media (max-width: 420px) {
+  #projects {
+    gap: 24px;
+  }
+
+  #projects #card-holder {
+    gap: 16px;
+  }
+
+  #projects .card {
+    width: 94vw;
+    border-radius: 12px;
+  }
+
+  #projects .card .img {
+    height: 160px;
+  }
+
+  #projects .card #content {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  #projects .card #content #tag {
+    padding: 2px 12px;
+  }
+
+  #projects .card #grid {
+    gap: 8px;
+  }
+
+  #projects .card #grid .item {
+    padding: 8px;
+    border-radius: 8px;
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+#achievement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+#achievement #card-holder {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+#achievement .card {
+  padding: 10px 15px;
+  width: 260px;
+
+  height: 120px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: start;
+
+  background-color: var(--white);
+  color: var(--black);
+  border-radius: 15px;
+}
+
+#achievement .card h4 {
+  color: var(--blue-dark);
+}
+
+@media (max-width: 540px) {
+  #achievement .card {
+    width: 90vw;
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 420px) {
+  #about #card-holder #col-2 {
+    margin-top: 0;
+  }
+
+  #about .card {
+    width: 90vw;
+  }
+}
+
+@media (max-width: 540px) {
+  #what-we-do #card-holder,
+  #latest-news #card-holder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-areas:
+      "one one"
+      "two three"
+      "four four";
+
+    grid-auto-rows: auto;
+  }
+
+  .two {
+    grid-area: two;
+    aspect-ratio: 1;
+  }
+
+  .three {
+    grid-area: three;
+    aspect-ratio: 1;
+  }
+
+  .four {
+    grid-area: four;
+    aspect-ratio: 2;
+  }
+
+  #events #card-holder .card {
+    height: fit-content;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  #events #card-holder .card .content-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  #join-today {
+    display: block;
+  }
+
+  #about {
+    gap: 20px;
+  }
+
+  #about #text {
+    text-align: center;
+    align-items: center;
+  }
+
+  .one {
+    aspect-ratio: 1.2;
+  }
+}
