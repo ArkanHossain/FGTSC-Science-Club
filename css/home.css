@@ -556,6 +556,52 @@
 
 /* ==================== RESPONSIVE ==================== */
 
+#achievement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+#achievement #card-holder {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+#achievement .card {
+  padding: 10px 15px;
+  width: 260px;
+
+  height: 120px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: start;
+
+  background-color: var(--white);
+  color: var(--black);
+  border-radius: 15px;
+}
+
+#achievement .card h4 {
+  color: var(--blue-dark);
+}
+
+@media (max-width: 540px) {
+  #achievement .card {
+    width: 90vw;
+  }
+}
+
+/* ==================== RESPONSIVE ==================== */
+
 @media (max-width: 420px) {
   #about #card-holder #col-2 {
     margin-top: 0;
