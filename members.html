@@ -77,9 +77,26 @@
                 classes.
               </p>
               <br />
-              <div id="see-all">
-                <p>See All</p>
-              </div>
+            </div>
+
+            <div class="filters" role="search">
+              <input
+                id="fName"
+                type="search"
+                placeholder="Search by name…"
+                aria-label="Search by name"
+              />
+              <select id="fClass" aria-label="Filter by class">
+                <option value="">All classes</option>
+              </select>
+              <select id="fRank" aria-label="Filter by rank">
+                <option value="">All ranks</option>
+              </select>
+              <div id="reset"><p>Reset</p></div>
+            </div>
+
+            <div id="see-all">
+              <p>See All</p>
             </div>
 
             <div id="community-card-holder">
@@ -100,7 +117,7 @@
                       <p>*****</p>
                     </div>
                     <div>
-                      <br>
+                      <br />
                       <h5 class="see-profile">See Profile</h5>
                     </div>
                   </div>

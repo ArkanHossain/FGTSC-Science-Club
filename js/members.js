@@ -25,6 +25,11 @@ let hidden = CONFIG.initialHidden;
 const cardHolder = document.getElementById("community-card-holder");
 const seeAll = document.getElementById("see-all");
 
+const nameFilter = document.getElementById("fName");
+const classFilter = document.getElementById("fClass");
+const rankFilter = document.getElementById("fRank");
+const resetFilter = document.getElementById("reset");
+
 // ==========================================
 // DATA FUNCTIONS
 // ==========================================
@@ -55,6 +60,91 @@ function formatMembers(data) {
     Star: member.Star,
     Avatar: member.Avatar_Path,
   }));
+}
+
+// ==========================================
+// FILTER FUNCTIONS
+// ==========================================
+
+// Populate dropdown options
+function populateFilters() {
+  if (!classFilter || !rankFilter) return;
+
+  // Get unique classes
+  const classes = [
+    ...new Set(members.map((member) => member.Class).filter(Boolean)),
+  ];
+
+  // Get unique ranks
+  const ranks = [
+    ...new Set(members.map((member) => member.Rank).filter(Boolean)),
+  ];
+
+  // Populate class dropdown
+  classes.sort().forEach((className) => {
+    const option = document.createElement("option");
+
+    option.value = className;
+    option.textContent = className;
+
+    classFilter.appendChild(option);
+  });
+
+  // Populate rank dropdown
+  ranks.sort().forEach((rank) => {
+    const option = document.createElement("option");
+
+    option.value = rank;
+    option.textContent = rank;
+
+    rankFilter.appendChild(option);
+  });
+}
+
+// Filter members
+function filterMembers() {
+  const searchName = nameFilter.value.toLowerCase().trim();
+  const selectedClass = classFilter.value;
+  const selectedRank = rankFilter.value;
+
+  const filteredMembers = members.filter((member) => {
+    const matchesName = member.Name.toLowerCase().includes(searchName);
+
+    const matchesClass = selectedClass === "" || member.Class === selectedClass;
+
+    const matchesRank = selectedRank === "" || member.Rank === selectedRank;
+
+    return matchesName && matchesClass && matchesRank;
+  });
+
+  // Display filtered members
+  showMembers(filteredMembers);
+}
+
+// Reset all filters
+function resetFilters() {
+  nameFilter.value = "";
+  classFilter.value = "";
+  rankFilter.value = "";
+
+  showMembers(members);
+}
+
+// Initialize filters
+function initializeFilters() {
+  if (!nameFilter || !classFilter || !rankFilter || !resetFilter) {
+    return;
+  }
+
+  populateFilters();
+
+  nameFilter.addEventListener("input", filterMembers);
+
+  classFilter.addEventListener("change", filterMembers);
+
+  rankFilter.addEventListener("change", filterMembers);
+
+  resetFilter.addEventListener("click", resetFilters);
 }
 
 // ==========================================
@@ -181,6 +271,8 @@ async function initialize() {
   const data = await getMembers();
 
   members = formatMembers(data);
+
+  initializeFilters();
 
   showMembers(members);
 }
